@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Generated test artifacts
+test-results/
+playwright-report/
+allure-results/
+allure-report/
+reports/
+artifacts/
+*.log
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
