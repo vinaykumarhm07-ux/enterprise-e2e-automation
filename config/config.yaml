@@ -1,0 +1,13 @@
+environment: local
+
+timeouts:
+  default_seconds: 10
+  navigation_seconds: 30
+
+browser:
+  name: chromium
+  headless: true
+
+services:
+  ui_base_url: https://www.saucedemo.com
+  api_base_url: https://fakestoreapi.com
