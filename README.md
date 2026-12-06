@@ -20,7 +20,7 @@ The demo browser application, mock/public API, and local SQLite ledger are indep
 
 ## Repository layout
 
-\`\`\`text
+```text
 enterprise-e2e-automation/
 ├── .env.example
 ├── .gitignore
@@ -37,7 +37,7 @@ enterprise-e2e-automation/
 ├── pytest.ini
 ├── README.md
 └── requirements.txt
-\`\`\`
+```
 
 Only implemented, executable modules and meaningful documentation are committed. Future components will be added when they contain working code or substantive documentation; empty placeholder files are intentionally excluded.
 
@@ -52,44 +52,44 @@ Only implemented, executable modules and meaningful documentation are committed.
 ### 1. Create and activate a virtual environment
 
 **Windows PowerShell**
-\`\`\`powershell
+```powershell
 py -3.11 -m venv .venv
-.\\.venv\\Scripts\\Activate.ps1
-\`\`\`
+.\.venv\Scripts\Activate.ps1
+```
 
 **macOS / Linux**
-\`\`\`bash
+```bash
 python3.11 -m venv .venv
 source .venv/bin/activate
-\`\`\`
+```
 
 ### 2. Install dependencies
 
-\`\`\`bash
+```bash
 python -m pip install --upgrade pip
 pip install -r requirements.txt
-\`\`\`
+```
 
 ### 3. Configure environment
 
-Copy \`.env.example\` to \`.env\` and adjust values for the selected test environment. \`.env\` is ignored by Git.
+Copy `.env.example` to `.env` and adjust values for the selected test environment. `.env` is ignored by Git.
 
 ### 4. Verify the foundation
 
-\`\`\`bash
+```bash
 python -c "from config.settings import get_settings; print(get_settings().environment)"
 pytest --version
-\`\`\`
+```
 
 ### 5. Run the test-data utility unit tests
 
-\`\`\`bash
+```bash
 python -m pytest tests/unit/test_inventory_data_factory.py -q
-\`\`\`
+```
 
 ## Configuration precedence
 
-Runtime settings use environment variables when provided and otherwise fall back to \`config/config.yaml\`. Secrets must be supplied through environment variables; never commit credentials or tokens.
+Runtime settings use environment variables when provided and otherwise fall back to `config/config.yaml`. Secrets must be supplied through environment variables; never commit credentials or tokens.
 
 ## Development stages
 
@@ -103,6 +103,6 @@ Runtime settings use environment variables when provided and otherwise fall back
 
 **Foundation:** repository documentation, dependency manifest, environment template, Pytest configuration, and validated runtime settings are present.
 
-**Supporting QA utility:** \`src/utils/inventory_data_factory.py\` provides deterministic inventory records, filtering, safe handling of missing fields, and ordered unique-status extraction. Its isolated unit tests cover fresh test data, filtering, invalid thresholds, copy isolation, and deduplication.
+**Supporting QA utility:** `src/utils/inventory_data_factory.py` provides deterministic inventory records, filtering, safe handling of missing fields, and ordered unique-status extraction. Its isolated unit tests cover fresh test data, filtering, invalid thresholds, copy isolation, and deduplication.
 
 This utility is groundwork for later test layers. It does not constitute browser automation, live API testing, database integration, or CI/CD implementation; those remain future stages.

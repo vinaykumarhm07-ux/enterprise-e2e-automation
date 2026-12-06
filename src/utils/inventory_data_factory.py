@@ -37,8 +37,8 @@ def filter_inventory_records(
 ) -> list[InventoryRecord]:
     """Return copied records matching the supplied health and status filters.
 
-    Records without a numeric health_score are excluded when a minimum
-    score is requested. Missing status keys are safely handled with get.
+    Records without a numeric `health_score` are excluded when a minimum
+    score is requested. Missing status keys are safely handled with `.get()`.
     """
     if min_health_score is not None and (
         isinstance(min_health_score, bool)
