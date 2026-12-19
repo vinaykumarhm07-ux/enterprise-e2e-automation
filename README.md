@@ -1,5 +1,7 @@
 # Enterprise E2E Automation
 
+> **Superseded:** the current QA and security work is in [ai-security-lab](https://github.com/vinaykumarhm07-ux/ai-security-lab). This repo is kept as an early demonstrator.
+
 A Python-based end-to-end test automation demonstrator designed to validate application workflows across browser UI, REST APIs, and a local test database.
 
 ## Engineering scope
